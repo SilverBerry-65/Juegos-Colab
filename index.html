@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Juegos de silver_berry65</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe0f0; /* Fondo Rosa Fijo */
+            color: #333333; 
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Título y Animación (sin cambios) */
+        @keyframes letter-3d-anim {
+            0% { 
+                text-shadow: 
+                    -3px -3px 0px #ffffff, 3px -3px 0px #ffffff, 
+                    -3px 3px 0px #ffffff, 3px 3px 0px #ffffff,
+                    5px 5px 0px #e91e63, 
+                    7px 7px 10px rgba(0, 0, 0, 0.4); 
+                transform: translateY(0) rotateX(0) rotateY(0);
+            }
+            50% { 
+                color: #ffe0f0; 
+                text-shadow: 
+                    -4px -4px 0px #ffffff, 4px -4px 0px #ffffff, 
+                    -4px 4px 0px #ffffff, 4px 4px 0px #ffffff,
+                    8px 8px 0px #e91e63, 
+                    12px 12px 15px rgba(0, 0, 0, 0.6); 
+                transform: translateY(-5px) rotateX(5deg) rotateY(-5deg); 
+            }
+            100% { 
+                text-shadow: 
+                    -3px -3px 0px #ffffff, 3px -3px 0px #ffffff, 
+                    -3px 3px 0px #ffffff, 3px 3px 0px #ffffff,
+                    5px 5px 0px #e91e63, 
+                    7px 7px 10px rgba(0, 0, 0, 0.4); 
+                transform: translateY(0) rotateX(0) rotateY(0);
+            }
+        }
+
+        .header-title {
+            font-family: 'Bangers', cursive; 
+            font-size: 5em; 
+            font-weight: normal; 
+            margin-bottom: 20px; 
+            display: block;
+            color: #f8bbd0; 
+            text-shadow: 
+                -3px -3px 0px #ffffff, 3px -3px 0px #ffffff, 
+                -3px 3px 0px #ffffff, 3px 3px 0px #ffffff,
+                5px 5px 0px #e91e63, 
+                7px 7px 10px rgba(0, 0, 0, 0.4);
+            animation: letter-3d-anim 4s infinite alternate ease-in-out; 
+            letter-spacing: 5px; 
+            line-height: 1.2;
+            text-transform: uppercase;
+            perspective: 1000px; 
+        }
+
+        /* --- ESTILOS DEL BUSCADOR --- */
+        .search-container {
+            margin-bottom: 40px;
+            padding: 10px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            border: 2px solid #ff69b4;
+        }
+
+        #game-search {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #f8bbd0; 
+            border-radius: 10px;
+            font-size: 1.1em;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        #game-search:focus {
+            border-color: #e91e63; 
+            box-shadow: 0 0 8px rgba(233, 30, 99, 0.5);
+        }
+
+        /* Estilos del Contenedor de Juegos (DEFAULT: PC - 5 COLUMNAS) */
+        .games-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Estilos de la Tarjeta de Juego */
+        .game-card {
+            background-color: rgba(255, 255, 255, 0.9); 
+            border-radius: 15px; 
+            padding: 15px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); 
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            border: 2px solid #ff69b4; 
+        }
+
+        .game-card:hover {
+            transform: scale(1.08); 
+            box-shadow: 0 10px 20px rgba(255, 105, 180, 0.8); 
+        }
+
+        .game-image-container {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border-radius: 10px; 
+            border: 1px solid #ffb6c1; 
+        }
+
+        .game-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-name {
+            font-size: 1.1em; 
+            font-weight: bold;
+            height: 3em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #e91e63; 
+        }
+
+        /* --- Media Queries (Ajustes de Responsividad) --- */
+        @media (max-width: 1000px) {
+            .header-title {
+                font-size: 3.5em;
+                letter-spacing: 3px;
+            }
+            .games-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .header-title {
+                font-size: 2.5em;
+                letter-spacing: 2px;
+            }
+            .games-container {
+                grid-template-columns: 1fr; 
+            }
+            .game-image-container {
+                height: 200px; 
+            }
+            .search-container {
+                 max-width: 90%; 
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1 class="header-title">Juega con silver_berry65</h1>
+
+    <div class="search-container">
+        <input type="text" id="game-search" placeholder="Buscar un juego...">
+    </div>
+
+    <div class="games-container" id="games-container">
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Against All Odds.jpg" alt="Imagen de Against All Odds" class="game-image">
+            </div>
+            <div class="game-name">Against All Odds</div>
+        </div>
+        
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/albion.jpg" alt="Imagen de Albion Online" class="game-image">
+            </div>
+            <div class="game-name">Albion Online</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/apex.jpg" alt="Imagen de Apex Legends" class="game-image">
+            </div>
+            <div class="game-name">Apex Legends</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Backrooms Escape Together.jpg" alt="Imagen de Backrooms: Escape Together" class="game-image">
+            </div>
+            <div class="game-name">Backrooms: Escape Together</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Backrooms Society.jpg" alt="Imagen de Backrooms Society" class="game-image">
+            </div>
+            <div class="game-name">Backrooms Society</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Bloons TD 6.jpg" alt="Imagen de Bloons TD 6" class="game-image">
+            </div>
+            <div class="game-name">Bloons TD 6</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Buckshot Roulette.jpg" alt="Imagen de Buckshot Roulette" class="game-image">
+            </div>
+            <div class="game-name">Buckshot Roulette</div>
+        </div>
+        
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Bucket Brawl Ahlman Edition.jpg" alt="Imagen de Bucket Brawl: Ahlman Edition" class="game-image">
+            </div>
+            <div class="game-name">Bucket Brawl: Ahlman Edition</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Call of the Wild The Angler.jpg" alt="Imagen de Call of the Wild: The Angler" class="game-image">
+            </div>
+            <div class="game-name">Call of the Wild: The Angler</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/chivalry.jpg" alt="Imagen de Chivalry 2" class="game-image">
+            </div>
+            <div class="game-name">Chivalry 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Chivalry 2 Public Testing.jpg" alt="Imagen de Chivalry 2 Public Testing" class="game-image">
+            </div>
+            <div class="game-name">Chivalry 2 Public Testing</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Dead Island 2.jpg" alt="Imagen de Dead Island 2" class="game-image">
+            </div>
+            <div class="game-name">Dead Island 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Deceit 2.jpg" alt="Imagen de Deceit 2" class="game-image">
+            </div>
+            <div class="game-name">Deceit 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Deceive Inc.jpg" alt="Imagen de Deceive Inc" class="game-image">
+            </div>
+            <div class="game-name">Deceive Inc</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/destiny 2.jpg" alt="Imagen de Destiny 2" class="game-image">
+            </div>
+            <div class="game-name">Destiny 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/dnd duel.jpg" alt="Imagen de DND Duel" class="game-image">
+            </div>
+            <div class="game-name">DND Duel</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Dodgy Deliveries.jpg" alt="Imagen de Dodgy Deliveries" class="game-image">
+            </div>
+            <div class="game-name">Dodgy Deliveries</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/dying light.jpg" alt="Imagen de Dying Light" class="game-image">
+            </div>
+            <div class="game-name">Dying Light</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Europa Universalis IV.jpg" alt="Imagen de Europa Universalis IV" class="game-image">
+            </div>
+            <div class="game-name">Europa Universalis IV</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Faaast Penguin.jpg" alt="Imagen de Faaast Penguin" class="game-image">
+            </div>
+            <div class="game-name">Faaast Penguin</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Farming Simulator 22.jpg" alt="Imagen de Farming Simulator 22" class="game-image">
+            </div>
+            <div class="game-name">Farming Simulator 22</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/fortnite.jpg" alt="Imagen de Fortnite" class="game-image">
+            </div>
+            <div class="game-name">Fortnite</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/fragpunk.jpg" alt="Imagen de FragPunk" class="game-image">
+            </div>
+            <div class="game-name">FragPunk</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/golfit.jpg" alt="Imagen de Golf It!" class="game-image">
+            </div>
+            <div class="game-name">Golf It!</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Granny Simulator.jpg" alt="Imagen de Granny Simulator" class="game-image">
+            </div>
+            <div class="game-name">Granny Simulator</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/halo.jpg" alt="Imagen de Halo Infinite" class="game-image">
+            </div>
+            <div class="game-name">Halo Infinite</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Hamster Playground.jpg" alt="Imagen de Hamster Playground" class="game-image">
+            </div>
+            <div class="game-name">Hamster Playground</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/In Silence.jpg" alt="Imagen de In Silence" class="game-image">
+            </div>
+            <div class="game-name">In Silence</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Keep Talking and Nobody Explodes.jpg" alt="Imagen de Keep Talking and Nobody Explodes" class="game-image">
+            </div>
+            <div class="game-name">Keep Talking and Nobody Explodes</div>
+        </div>
+        
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Kill Night.jpg" alt="Imagen de Kill Night" class="game-image">
+            </div>
+            <div class="game-name">Kill Night</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Labyrinthine.jpg" alt="Imagen de Labyrinthine" class="game-image">
+            </div>
+            <div class="game-name">Labyrinthine</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/lol.jpg" alt="Imagen de League of Legends" class="game-image">
+            </div>
+            <div class="game-name">League of Legends</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Legion TD2.png" alt="Imagen de Legion TD2" class="game-image">
+            </div>
+            <div class="game-name">Legion TD2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Lethal Company.jpg" alt="Imagen de Lethal Company" class="game-image">
+            </div>
+            <div class="game-name">Lethal Company</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/marvel rivals.jpg" alt="Imagen de Marvel Rivals" class="game-image">
+            </div>
+            <div class="game-name">Marvel Rivals</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Midnight Ghost Hunt.jpg" alt="Imagen de Midnight Ghost Hunt" class="game-image">
+            </div>
+            <div class="game-name">Midnight Ghost Hunt</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Naraka Bladepoint.jpg" alt="Imagen de Naraka: Bladepoint" class="game-image">
+            </div>
+            <div class="game-name">Naraka: Bladepoint</div>
+        </div>
+        
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/once human.jpg" alt="Imagen de Once Human" class="game-image">
+            </div>
+            <div class="game-name">Once Human</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/overcooked.jpg" alt="Imagen de Overcooked! 2" class="game-image">
+            </div>
+            <div class="game-name">Overcooked! 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/overwatch.jpg" alt="Imagen de Overwatch 2" class="game-image">
+            </div>
+            <div class="game-name">Overwatch 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/party club.jpg" alt="Imagen de Party Club" class="game-image">
+            </div>
+            <div class="game-name">Party Club</div>
+        </div>
+        
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/pico park.png" alt="Imagen de PICO PARK" class="game-image">
+            </div>
+            <div class="game-name">PICO PARK</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Project Winter.jpg" alt="Imagen de Project Winter" class="game-image">
+            </div>
+            <div class="game-name">Project Winter</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/proyect playtime.jpg" alt="Imagen de Project Playtime" class="game-image">
+            </div>
+            <div class="game-name">Project Playtime</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/pummelparty.jpg" alt="Imagen de Pummel Party" class="game-image">
+            </div>
+            <div class="game-name">Pummel Party</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Rawmen Food Fighter Arena.png" alt="Imagen de Rawmen: Food Fighter Arena" class="game-image">
+            </div>
+            <div class="game-name">Rawmen: Food Fighter Arena</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Rise of Industry.jpg" alt="Imagen de Rise of Industry" class="game-image">
+            </div>
+            <div class="game-name">Rise of Industry</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Second Extinction.jpg" alt="Imagen de Second Extinction" class="game-image">
+            </div>
+            <div class="game-name">Second Extinction</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Sneak Out.jpg" alt="Imagen de Sneak Out" class="game-image">
+            </div>
+            <div class="game-name">Sneak Out</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Splitgate 2 Beta.jpg" alt="Imagen de Splitgate 2 Beta" class="game-image">
+            </div>
+            <div class="game-name">Splitgate 2 Beta</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Stay Out.jpg" alt="Imagen de Stay Out" class="game-image">
+            </div>
+            <div class="game-name">Stay Out</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/stumble.jpg" alt="Imagen de Stumble Guys" class="game-image">
+            </div>
+            <div class="game-name">Stumble Guys</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/superbunnyman.jpg" alt="Imagen de Super Bunny Man" class="game-image">
+            </div>
+            <div class="game-name">Super Bunny Man</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/The Elder Scrolls Online.jpg" alt="Imagen de The Elder Scrolls Online" class="game-image">
+            </div>
+            <div class="game-name">The Elder Scrolls Online</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/The Forest.jpg" alt="Imagen de The Forest" class="game-image">
+            </div>
+            <div class="game-name">The Forest</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/The Dungeon of Naheulbeuk The Amulet of Chaos.jpg" alt="Imagen de The Dungeon of Naheulbeuk: The Amulet of Chaos" class="game-image">
+            </div>
+            <div class="game-name">The Dungeon of Naheulbeuk: The Amulet of Chaos</div>
+        </div>
+        
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Them’s Fighting Herds.jpg" alt="Imagen de Them’s Fighting Herds" class="game-image">
+            </div>
+            <div class="game-name">Them’s Fighting Herds</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/theHunter Call of the Wild.jpg" alt="Imagen de theHunter: Call of the Wild" class="game-image">
+            </div>
+            <div class="game-name">theHunter: Call of the Wild</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/Train Valley 2.jpg" alt="Imagen de Train Valley 2" class="game-image">
+            </div>
+            <div class="game-name">Train Valley 2</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/UNLOVED.jpg" alt="Imagen de UNLOVED" class="game-image">
+            </div>
+            <div class="game-name">UNLOVED</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/uno.jpg" alt="Imagen de UNO" class="game-image">
+            </div>
+            <div class="game-name">UNO</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/valorant.jpg" alt="Imagen de Valorant" class="game-image">
+            </div>
+            <div class="game-name">Valorant</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/We Were Here Expeditions The FriendShip.jpg" alt="Imagen de We Were Here Expeditions: The FriendShip" class="game-image">
+            </div>
+            <div class="game-name">We Were Here Expeditions: The FriendShip</div>
+        </div>
+
+        <div class="game-card">
+            <div class="game-image-container">
+                <img src="imagenes/World of Warships.jpg" alt="Imagen de World of Warships" class="game-image">
+            </div>
+            <div class="game-name">World of Warships</div>
+        </div>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Obtener los elementos clave
+            const searchInput = document.getElementById('game-search');
+            const gameCards = document.querySelectorAll('.game-card');
+
+            // 2. Función de filtrado avanzada
+            function filterGames() {
+                // Obtener el valor de búsqueda y convertirlo a minúsculas
+                const filter = searchInput.value.toLowerCase().trim();
+
+                gameCards.forEach(card => {
+                    // Obtener el nombre del juego y convertirlo a minúsculas
+                    const gameName = card.querySelector('.game-name').textContent.toLowerCase().trim();
+                    
+                    // Lógica de filtrado: Si el nombre del juego COMIENZA con el texto de búsqueda.
+                    if (gameName.startsWith(filter) || filter === '') {
+                        card.style.display = 'block'; // Mostrar la tarjeta
+                    } else {
+                        card.style.display = 'none'; // Ocultar la tarjeta
+                    }
+                });
+            }
+
+            // 3. Conectar el evento de entrada ('input' se dispara inmediatamente al escribir/pegar)
+            searchInput.addEventListener('input', filterGames);
+        });
+    </script>
+
+</body>
+</html>
